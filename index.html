@@ -13,9 +13,11 @@
         :root {
             /* Colori presi dal logo/palloncino */
             --primary: #E85D4A; /* Rosso Corallo */
+            --primary-light: #FFF0EE;
             --dark: #2C2C2C;
             --light: #F9F9F9;
             --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -27,7 +29,8 @@
             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            height: 60vh;
+            height: 50vh; /* Leggermente ridotto per dare spazio agli eventi */
+            min-height: 400px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -48,21 +51,115 @@
         .subtitle { font-size: 1.2rem; font-weight: 300; opacity: 0.9; }
 
         /* CONTENITORE PRINCIPALE */
-        .container { max-width: 800px; margin: -50px auto 0; position: relative; z-index: 10; padding: 0 20px; }
+        .container { max-width: 800px; margin: -60px auto 0; position: relative; z-index: 10; padding: 0 20px; }
 
-        /* CARD STILE */
+        /* CARD STILE GENERALE */
         .card {
             background: var(--white);
             border-radius: 20px;
             padding: 30px;
             margin-bottom: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow);
             transition: transform 0.3s ease;
         }
         .card:hover { transform: translateY(-5px); }
 
         h2 { color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         
+        /* --- SEZIONE EVENTI (NUOVA) --- */
+        .eventi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .evento-card {
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .evento-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(232, 93, 74, 0.15);
+        }
+
+        .evento-data {
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .evento-titolo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .evento-desc-breve {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .evento-cta {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- MODAL POPUP PER EVENTI --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none; /* Nascosto di default */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-modal:hover { color: var(--primary); }
+
         /* ORARI */
         .orari-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .giorno { font-weight: 600; color: var(--dark); }
@@ -72,7 +169,7 @@
         /* SERVIZI */
         .servizi-list { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
         .servizio-tag {
-            background: #FFF0EE; color: var(--primary); padding: 8px 16px;
+            background: var(--primary-light); color: var(--primary); padding: 8px 16px;
             border-radius: 50px; font-size: 0.9rem; font-weight: 600;
             display: flex; align-items: center; gap: 8px;
         }
@@ -95,6 +192,7 @@
             h1 { font-size: 1.8rem; }
             .orari-grid { grid-template-columns: 1fr; }
             .ora { text-align: left; margin-bottom: 10px; }
+            .eventi-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -102,7 +200,6 @@
 
     <header>
         <div class="logo-area">
-            <!-- Qui potresti mettere l'immagine del logo vero -->
             <div class="logo-circle"><i class="fa-solid fa-cross"></i></div>
         </div>
         <h1>Bar Oratorio San Rocco</h1>
@@ -111,16 +208,48 @@
 
     <div class="container">
         
+        <!-- NUOVA SEZIONE EVENTI -->
+        <div class="card" style="border-top: 5px solid var(--primary);">
+            <h2><i class="fa-solid fa-calendar-star"></i> Prossimi Eventi</h2>
+            <div class="eventi-grid">
+                
+                <!-- Evento 1 -->
+                <div class="evento-card" onclick="apriEvento('Torneo di Calcetto', 'Sabato 15 Dicembre', '18:00', 'Grande torneo aperto a tutti i ragazzi dell\'oratorio. Portate le scarpe da ginnastica!')">
+                    <span class="evento-data">15 DIC</span>
+                    <div class="evento-titolo">Torneo di Calcetto</div>
+                    <div class="evento-desc-breve">Sfida tra squadre giovanili</div>
+                    <div class="evento-cta">Vedi dettagli <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+
+                <!-- Evento 2 -->
+                <div class="evento-card" onclick="apriEvento('Serata Giochi da Tavolo', 'Venerdì 20 Dicembre', '20:30', 'Porta il tuo gioco preferito o scoprine di nuovi. Pizza e bibite incluse!')">
+                    <span class="evento-data">20 DIC</span>
+                    <div class="evento-titolo">Serata Giochi</div>
+                    <div class="evento-desc-breve">D&D, carte e risate</div>
+                    <div class="evento-cta">Vedi dettagli <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="evento-card" onclick="apriEvento('Cena di Natale', 'Domenica 22 Dicembre', '19:30', 'Cenone insieme per festeggiare il Natale. Prenotazione obbligatoria entro il 18/12.')">
+                    <span class="evento-data">22 DIC</span>
+                    <div class="evento-titolo">Cena di Natale</div>
+                    <div class="evento-desc-breve">Festeggiamo insieme!</div>
+                    <div class="evento-cta">Vedi dettagli <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+
+            </div>
+        </div>
+
         <!-- SEZIONE ORARI -->
         <div class="card">
             <h2><i class="fa-regular fa-clock"></i> Orari di Apertura</h2>
             <div class="orari-grid">
-                <div class="giorno">Lunedì</div><div class="ora">07:00 - 20:00</div>
-                <div class="giorno">Martedì</div><div class="ora">07:00 - 20:00</div>
-                <div class="giorno">Mercoledì</div><div class="ora">07:00 - 20:00</div>
-                <div class="giorno">Giovedì</div><div class="ora">07:00 - 20:00</div>
-                <div class="giorno">Venerdì</div><div class="ora">07:00 - 22:00</div>
-                <div class="giorno">Sabato</div><div class="ora">08:00 - 22:00</div>
+                <div class="giorno">Lunedì</div><div class="ora">-</div>
+                <div class="giorno">Martedì</div><div class="ora">15:30 - 18:00</div>
+                <div class="giorno">Mercoledì</div><div class="ora">-</div>
+                <div class="giorno">Giovedì</div><div class="ora">15:30 - 18:00</div>
+                <div class="giorno">Venerdì</div><div class="ora">-</div>
+                <div class="giorno">Sabato</div><div class="ora">-</div>
                 <div class="giorno">Domenica</div><div class="ora chiuso">Chiuso (o su richiesta)</div>
             </div>
             <p style="margin-top:15px; font-size:0.85rem; color:#888; text-align:center;">
@@ -158,8 +287,42 @@
     </div>
 
     <footer>
-        <p>&copy; 2024 Bar Oratorio San Rocco - Monza<br>Pastorale Giovanile Santi Evangelisti</p>
+        <p>&copy; 2026 Bar Oratorio San Rocco - Monza<br>Pastorale Giovanile Santi Evangelisti</p>
     </footer>
+
+    <!-- MODAL POPUP STRUTTURA -->
+    <div id="eventoModal" class="modal-overlay" onclick="chiudiEvento(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="chiudiEvento()">&times;</span>
+            <h2 id="modalTitolo" style="color:var(--primary); margin-bottom:10px;">Titolo Evento</h2>
+            <p id="modalData" style="font-weight:600; color:#666; margin-bottom:15px;"><i class="fa-regular fa-calendar"></i> Data</p>
+            <p id="modalOra" style="font-weight:600; color:#666; margin-bottom:15px;"><i class="fa-regular fa-clock"></i> Ora</p>
+            <p id="modalDesc" style="line-height:1.6; color:var(--dark);">Descrizione...</p>
+            <div style="margin-top:20px; text-align:right;">
+                <button onclick="chiudiEvento()" style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:20px; cursor:pointer; font-weight:600;">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT PER GESTIRE GLI EVENTI -->
+    <script>
+        function apriEvento(titolo, data, ora, descrizione) {
+            document.getElementById('modalTitolo').innerText = titolo;
+            document.getElementById('modalData').innerHTML = '<i class="fa-regular fa-calendar"></i> ' + data;
+            document.getElementById('modalOra').innerHTML = '<i class="fa-regular fa-clock"></i> ' + ora;
+            document.getElementById('modalDesc').innerText = descrizione;
+            
+            const modal = document.getElementById('eventoModal');
+            modal.style.display = 'flex';
+        }
+
+        function chiudiEvento(e) {
+            // Chiude se si clicca sul pulsante X, sul bottone Chiudi o sullo sfondo scuro
+            if (!e || e.target.id === 'eventoModal' || e.target.className === 'close-modal') {
+                document.getElementById('eventoModal').style.display = 'none';
+            }
+        }
+    </script>
 
 </body>
 </html>
