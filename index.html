@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Oratorio San Rocco - Monza</title>
+    <!-- Font Google: Poppins per un look moderno/giovanile -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icone FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Colori presi dal logo/palloncino */
+            --primary: #E85D4A; /* Rosso Corallo */
+            --dark: #2C2C2C;
+            --light: #F9F9F9;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* HEADER & HERO */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .logo-area { margin-bottom: 20px; }
+        .logo-circle {
+            width: 100px; height: 100px; background: var(--primary);
+            border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 40px; color: white; box-shadow: 0 4px 15px rgba(232, 93, 74, 0.4);
+        }
+
+        h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .subtitle { font-size: 1.2rem; font-weight: 300; opacity: 0.9; }
+
+        /* CONTENITORE PRINCIPALE */
+        .container { max-width: 800px; margin: -50px auto 0; position: relative; z-index: 10; padding: 0 20px; }
+
+        /* CARD STILE */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        h2 { color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        /* ORARI */
+        .orari-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .giorno { font-weight: 600; color: var(--dark); }
+        .ora { text-align: right; color: #666; }
+        .chiuso { color: var(--primary); font-weight: bold; }
+
+        /* SERVIZI */
+        .servizi-list { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .servizio-tag {
+            background: #FFF0EE; color: var(--primary); padding: 8px 16px;
+            border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* CONTATTI & MAPPA */
+        .contact-info { text-align: center; margin-bottom: 20px; }
+        .social-btn {
+            display: inline-block; background: var(--primary); color: white;
+            padding: 12px 30px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; margin-top: 15px; transition: background 0.3s;
+        }
+        .social-btn:hover { background: #d14633; }
+        
+        iframe { width: 100%; height: 300px; border: 0; border-radius: 15px; margin-top: 15px; }
+
+        footer { text-align: center; padding: 40px 20px; color: #888; font-size: 0.8rem; }
+
+        /* MOBILE FIX */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .orari-grid { grid-template-columns: 1fr; }
+            .ora { text-align: left; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <!-- Qui potresti mettere l'immagine del logo vero -->
+            <div class="logo-circle"><i class="fa-solid fa-cross"></i></div>
+        </div>
+        <h1>Bar Oratorio San Rocco</h1>
+        <p class="subtitle">Pastorale Giovanile Santi Evangelisti • Monza</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- SEZIONE ORARI -->
+        <div class="card">
+            <h2><i class="fa-regular fa-clock"></i> Orari di Apertura</h2>
+            <div class="orari-grid">
+                <div class="giorno">Lunedì</div><div class="ora">07:00 - 20:00</div>
+                <div class="giorno">Martedì</div><div class="ora">07:00 - 20:00</div>
+                <div class="giorno">Mercoledì</div><div class="ora">07:00 - 20:00</div>
+                <div class="giorno">Giovedì</div><div class="ora">07:00 - 20:00</div>
+                <div class="giorno">Venerdì</div><div class="ora">07:00 - 22:00</div>
+                <div class="giorno">Sabato</div><div class="ora">08:00 - 22:00</div>
+                <div class="giorno">Domenica</div><div class="ora chiuso">Chiuso (o su richiesta)</div>
+            </div>
+            <p style="margin-top:15px; font-size:0.85rem; color:#888; text-align:center;">
+                * Gli orari potrebbero variare durante eventi o festività.
+            </p>
+        </div>
+
+        <!-- SEZIONE COSA OFFRIAMO -->
+        <div class="card">
+            <h2><i class="fa-solid fa-mug-hot"></i> Cosa trovi da noi</h2>
+            <div class="servizi-list">
+                <span class="servizio-tag"><i class="fa-solid fa-coffee"></i> Caffetteria</span>
+                <span class="servizio-tag"><i class="fa-solid fa-bread-slice"></i> Colazioni</span>
+                <span class="servizio-tag"><i class="fa-solid fa-wine-glass"></i> Aperitivi</span>
+                <span class="servizio-tag"><i class="fa-solid fa-wifi"></i> Wi-Fi Gratuito</span>
+                <span class="servizio-tag"><i class="fa-solid fa-gamepad"></i> Area Giochi</span>
+                <span class="servizio-tag"><i class="fa-solid fa-users"></i> Eventi Giovani</span>
+            </div>
+        </div>
+
+        <!-- SEZIONE DOVE SIAMO -->
+        <div class="card">
+            <h2><i class="fa-solid fa-location-dot"></i> Dove Siamo</h2>
+            <div class="contact-info">
+                <p><strong>Via San Rocco, 3 - Monza (MB)</strong></p>
+                <p style="margin-top:5px;">Seguici su Instagram per gli aggiornamenti!</p>
+                <a href="https://instagram.com/oratori4evamonza" target="_blank" class="social-btn">
+                    <i class="fa-brands fa-instagram"></i> @oratori4evamonza
+                </a>
+            </div>
+            <!-- Mappa Google Embed (Monza, Via San Rocco) -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.5!2d9.27!3d45.58!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDM0JzQ4LjAiTiA5wrAxNicxMi4wIkU!5e0!3m2!1sit!2sit!4v1600000000000!5m2!1sit!2sit" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Bar Oratorio San Rocco - Monza<br>Pastorale Giovanile Santi Evangelisti</p>
+    </footer>
+
+</body>
+</html>
